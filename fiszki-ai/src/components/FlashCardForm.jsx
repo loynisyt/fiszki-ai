@@ -1,10 +1,17 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
-const FlashcardForm = ({ onGenerate, loading, error }) => {
+const FlashcardForm = ({ onGenerate, loading, error, initialMaterial }) => {
   // Local state for the form inputs
   const [topic, setTopic] = useState('');
   const [count, setCount] = useState(6);
   const [material, setMaterial] = useState('');
+
+  // 2. Dodaj ten useEffect - to on wpisuje dane z localStorage do pola tekstowego
+  useEffect(() => {
+    if (initialMaterial) {
+      setMaterial(initialMaterial);
+    }
+  }, [initialMaterial]);
 
   const handleSubmit = () => {
     if (topic) {

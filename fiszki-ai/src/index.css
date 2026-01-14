@@ -1,0 +1,19 @@
+/* Dark Theme Base */
+body, html {
+  background-color: #0a0a0a;
+  color: #ffffff;
+  height: 100%;
+  margin: 0;
+}
+
+/* Scrollbar styling for a cleaner look */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #1a1a1a;
+}
+::-webkit-scrollbar-thumb {
+  background: #00d1ff;
+  border-radius: 4px;
+}

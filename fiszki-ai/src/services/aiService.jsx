@@ -33,6 +33,7 @@ export const generateFlashcards = async (topic, material, count) => {
 
     // Czyszczenie formatowania Markdown, które AI lubi dodawać
     text = text.replace(/```json/g, "").replace(/```/g, "").trim();
+    console.log("Generated Flashcards:", text);
 
     return JSON.parse(text);
   } catch (error) {

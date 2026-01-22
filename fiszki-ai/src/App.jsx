@@ -11,6 +11,7 @@ function App() {
   const [error, setError] = useState('');
   const [material, setMaterial] = useState('');
 
+
   useEffect(() => {
     const savedMaterial = loadDataFromLocalStorage();
     setMaterial(savedMaterial);
@@ -47,8 +48,8 @@ const loadDataFromLocalStorage = () => {
       <nav className="navbar is-black" style={{ borderBottom: '1px solid #00d1ff' }}>
         <div className="navbar-brand">
           <div className="navbar-item">
-            <h1 className="title is-4 text-neon-blue" style={{ letterSpacing: '2px' }}>
-              ⚡ FISZKI AI
+            <h1 className="title is-4 text-neon-blue" >
+               FISZKI AI
             </h1>
           </div>
         </div>
@@ -74,17 +75,32 @@ const loadDataFromLocalStorage = () => {
           <div className="column is-12">
             {cards.length === 0 && !loading && (
               <div className="has-text-centered mt-6">
-                 <h2 className="subtitle has-text-grey">
-                   Enter a topic to generate your AI deck.
-                 </h2>
+               
+
+                <p className="subtitle is-5 has-text-grey-light">
+                  Wpisz temat i wygeneruj fiszki aby zaczac!
+                </p>
+              </div>
+            )}
+
+            {loading && (
+              <div className="has-text-centered mt-6">
+                <button className="button is-loading is-black is-large neon-button"></button>
+                <p className="subtitle is-5 has-text-grey-light mt-3">
+                  Generowanie fiszek, prosze czekac...
+                </p>
+              </div>
+            )}
+
+            {!loading && cards.length > 0 && (
+              <div className="columns is-multiline">
+                {cards.map((card) => (
+                  <Flashcard key={card.id} flashcard={card} />
+                ))}
               </div>
             )}
             
-            <div className="columns is-multiline">
-              {cards.map((card, index) => (
-                <Flashcard key={index} flashcard={card} />
-              ))}
-            </div>
+           
           </div>
       </div>
     </div>

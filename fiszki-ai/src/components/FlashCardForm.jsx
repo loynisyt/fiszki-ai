@@ -6,11 +6,10 @@ const FlashcardForm = ({ onGenerate, loading, error, initialMaterial }) => {
   const [count, setCount] = useState(6);
   const [material, setMaterial] = useState('');
 
-  // 2. Dodaj ten useEffect - to on wpisuje dane z localStorage do pola tekstowego
+  // zapisz do localstorage
   useEffect(() => {
-    if (initialMaterial) {
-      setMaterial(initialMaterial);
-    }
+    setMaterial(initialMaterial);
+    localStorage.setItem('materialData', initialMaterial);
   }, [initialMaterial]);
 
   const handleSubmit = () => {
@@ -19,15 +18,17 @@ const FlashcardForm = ({ onGenerate, loading, error, initialMaterial }) => {
     }
   };
 
+  
+
   return (
     <div className="box neon-box">
       <div className="field">
         <label className="label has-text-grey-light">Topic</label>
         <div className="control">
-          <input 
+          <input  
             className="input is-neon" 
             type="text" 
-            placeholder="e.g. React Hooks" 
+            placeholder="Wpisz temat fiszek..." 
             value={topic} 
             onChange={(e) => setTopic(e.target.value)} 
           />
@@ -35,26 +36,26 @@ const FlashcardForm = ({ onGenerate, loading, error, initialMaterial }) => {
       </div>
 
       <div className="field">
-        <label className="label has-text-grey-light">Flashcard Count</label>
+        <label className="label has-text-grey-light">Ilosc fiszek </label>
         <div className="control">
           <div className="select is-fullwidth is-neon">
             <select 
               value={count} 
               onChange={(e) => setCount(e.target.value)}
             >
-              <option value={6}>6 Cards</option>
-              <option value={8}>8 Cards</option>
-              <option value={9}>9 Cards</option>
+              <option value={6}>6 kart</option>
+              <option value={8}>8 kart</option>
+              <option value={9}>9 kart </option>
             </select>
           </div>
         </div>
       </div>
 
       <div className="field">
-        <label className="label has-text-grey-light">Context Material (Optional)</label>
+        <label className="label has-text-grey-light">Mat. dodatkowe (Opcjonalne)</label>
         <div className="control">
           <textarea 
-            className="textarea is-neon" 
+            className="textarea is-neon " 
             placeholder="Paste notes here..."
             value={material} 
             onChange={(e) => setMaterial(e.target.value)}
@@ -67,7 +68,7 @@ const FlashcardForm = ({ onGenerate, loading, error, initialMaterial }) => {
         onClick={handleSubmit} 
         disabled={!topic || loading}
       >
-        GENERATE
+        GENERUJ
       </button>
 
       {error && <div className="notification is-danger mt-3">{error}</div>}

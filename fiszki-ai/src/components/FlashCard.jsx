@@ -32,7 +32,7 @@ const Flashcard = ({ flashcard }) => {
             </Typography>
             
             <hr style={{ width: '50%', borderColor: '#333', margin: '1rem 0' }} />
-            
+            {/* Explanation and Source */}
             <Typography variant="body2" sx={{ textAlign: 'center', color: '#aaa', fontSize: '0.9rem' }}>
               {flashcard.explanation}
             </Typography>
